@@ -59,6 +59,7 @@
 | [Code World Model: Coding Agent as World Brain](./cwm/analysis.md) | cwm | G 代码驱动世界模型 | Westlake AGI Lab+NTU, 2026-08 | Coding Agent（GPT-5.6 Sol）写可执行代码维护持久世界状态，轻量确定性编译器压成 1/16 分辨率 Proxy Video，MiniMax-H3（rank-128 LoRA，596M 参数）在 5.6h GTA V 数据上做视觉渲染；5 个多风格 Prompt 定性验证 Proxy 时空跟随+rich visual detail；局限：训练规模小、Agent 无法从零构建复杂开放世界 |
 | [ATAS: Any Time, Any Space — A World-State-Centric Framework for Agentic Video Generation](./atas/analysis.md) | atas | H 智能体长视频生成框架 | 浙大+Monash+BAIR/UC Berkeley+Adelaide, 2026-10 | 编译剧本为显式(scene,anchor,camera,time,event)分镜请求，场景记忆（静态点云注册坐标系）+ 事件记忆（动态点云按 scene+event+time 检索）双级持久状态；三重门控（film review + 注册 + 状态检查）解耦视频交付与状态入库；4 后端全赢 Wan 3.0 Avg 0.734 vs ReCA 0.648，空间重访 PSNR_C 15.968 > ViewCrafter 15.255，人类评分 6/6 指标第一 |
 | [VibeGame: Prompt-to-Game Development with AI-Native Engine and Self-Evolving Adversarial Agent Team](./vibegame/analysis.md) | vibegame | I Prompt-to-Game 开发框架 | PRLab 南京大学+S-Lab NTU+Liblib.ai, 2026-08 | AI-native Phaser 引擎（全文本结构化项目+帧同步运行时+源码内嵌）+ 8 角色对抗 Agent 团队（Claude Opus/Sonnet/Haiku+GPT-5.x，实现与评审彻底分离）+ 无训练自演化（skeleton/module/contract 三层复用）；支持 IP 迁移/玩法迁移/规则迁移，仅 qualitative 评估 |
+| [ViDecide: Teaching Video Diffusion Models to Reason and Plan Step by Step](./videcide/analysis.md) | videcide | J 视频扩散模型多步规划 | S-Lab NTU+KlingAI Research+CUHK, 2026-11 | 因果生成+视觉 EOS 自适应终止，决策聚焦训练（高噪 s=10），CFT 把稀疏视频奖励转化为对失败噪声的精确矫正；平均严格成功率 23.3%→83.8%，分布外更大棋盘/更长路径泛化，优于 Flow-GRPO/DiffusionNFT 等 RL 后训练 |
 
 ## 核心问题
 
