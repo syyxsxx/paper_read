@@ -97,6 +97,7 @@
 | [apex](./apex/analysis.md) | Few-Step Streaming Video Generation via Condition Shifting | few-step 流式音视频蒸馏(I2V avatar) | 清华+生数科技+西湖大学, 2026-11 | [arXiv](https://arxiv.org/abs/2611.14033) | ✅ |
 | [pixvid](./pixvid/analysis.md) | Back to Pixels: Lifting Latent Video Diffusion into Pixel Space | pixel 空间视频生成(lift latent → pixel, 逐帧 token, 2× 分辨率同 token 预算, 34 ms 延迟) | Roblox+UC Merced+UPenn+UT Austin, 2026-11 | [project](https://chenshuo20.github.io/PixVid/) | ✅ |
 | [pika_enact](./pika_enact/analysis.md) | Pika Enact: Creating Scenes that Respond to You（研究博客） | 实时交互流式视频生成（鼠标拖拽+语音导演+3D 摄像机控制） | Pika Labs, 2026-11 | [blog](https://pika.art/blog/pika-enact) | ✅ |
+| [agentic_longlive](./agentic_longlive/analysis.md) | Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation | 实时 AR 视频异步记忆 Agent（跨镜次身份/状态/位置一致性） | NVIDIA+MIT+CUHK, 2026-11 | [arXiv](https://arxiv.org/abs/2611.34907) | ✅ |
 | self_forcing | Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion | 长 T2V | NeurIPS 2025 (Adobe) | [github](https://github.com/guandeh17/Self-Forcing) | ⏳ |
 | causvid | From Slow Bidirectional to Fast Autoregressive Video Diffusion Models | 短 T2V | CVPR 2025 (MIT/Adobe) | [github](https://github.com/tianweiy/CausVid) | ⏳ |
 
