@@ -96,6 +96,7 @@
 | [rediverse](./rediverse/analysis.md) | ReDiverse: Restoring Diversity in Distilled Image and Video Generators by Probing Activations | 少步学生多样性修复(不重蒸):探针发现第 1 步某个中间 block 的激活 PR 坍缩,在该处用 200 步 LoRA 回归 teacher 激活(FT)或沿 teacher PCA 方向加扰动(TF)。SDXL/SD3/Wan2.1-14B/MiniMax-H3 | UIUC+fal+JHU, 2026-11 | [github](https://github.com/H-furkan/rediverse) | ✅ |
 | [apex](./apex/analysis.md) | Few-Step Streaming Video Generation via Condition Shifting | few-step 流式音视频蒸馏(I2V avatar) | 清华+生数科技+西湖大学, 2026-11 | [arXiv](https://arxiv.org/abs/2611.14033) | ✅ |
 | [pixvid](./pixvid/analysis.md) | Back to Pixels: Lifting Latent Video Diffusion into Pixel Space | pixel 空间视频生成(lift latent → pixel, 逐帧 token, 2× 分辨率同 token 预算, 34 ms 延迟) | Roblox+UC Merced+UPenn+UT Austin, 2026-11 | [project](https://chenshuo20.github.io/PixVid/) | ✅ |
+| [pika_enact](./pika_enact/analysis.md) | Pika Enact: Creating Scenes that Respond to You（研究博客） | 实时交互流式视频生成（鼠标拖拽+语音导演+3D 摄像机控制） | Pika Labs, 2026-11 | [blog](https://pika.art/blog/pika-enact) | ✅ |
 | self_forcing | Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion | 长 T2V | NeurIPS 2025 (Adobe) | [github](https://github.com/guandeh17/Self-Forcing) | ⏳ |
 | causvid | From Slow Bidirectional to Fast Autoregressive Video Diffusion Models | 短 T2V | CVPR 2025 (MIT/Adobe) | [github](https://github.com/tianweiy/CausVid) | ⏳ |
 
