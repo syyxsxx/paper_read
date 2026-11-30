@@ -131,7 +131,7 @@ x (B, T, D)  ← token embedding e(x_t)，这条向量流叫 residual stream
 
 ### 2.8 用 diffusion 来类比
 
-- diffusion 里同一个 DiT 在几十个去噪步上反复使用，是**跨时间步**的权重共享；looped Transformer 是在**同一次前向里**把同一组层用 N 遍，目的是加深计算。另一篇工作 DyLoMo-DiT（arXiv 2611.30844）就是把 loop 搬进 DiT。
+- diffusion 里同一个 DiT 在几十个去噪步上反复使用，是**跨时间步**的权重共享；looped Transformer 是在**同一次前向里**把同一组层用 N 遍，目的是加深计算。另一篇工作 [DyLoMo-DiT](../../image_generation/dylomo_dit/analysis.md) 就是把 loop 搬进 DiT。
 - 本文的"把上一个 loop 的输出做成 KV 给后面查"，和视频自回归生成里"把历史帧的 KV cache 当记忆来读"是同一种思路，只不过这里的"历史"是上一个 loop。
 
 ---
@@ -599,7 +599,7 @@ README 也特别提醒：逐 token 递推的结果**一般不等于**固定 2-lo
 
 ## 8. 对我们的启示（基于我对业务的理解，未经实验）
 
-- **对 DiT 也适用的思路**：DiT 同样是"同一组层反复使用"（跨去噪步），已有工作把 loop 搬进 DiT（DyLoMo-DiT，arXiv 2611.30844）。MoLA 的"每层直接读更浅层的 KV"和 [MMoE](../../image_generation/mmoe/analysis.md) 里收益最大的 attention-residual 是同一类跨深度连接，在 DiT 上也许值得一试。
+- **对 DiT 也适用的思路**：DiT 同样是"同一组层反复使用"（跨去噪步），已有工作把 loop 搬进 DiT（[DyLoMo-DiT](../../image_generation/dylomo_dit/analysis.md)：循环中间层、低噪声多跑两遍，但收益大半来自新配方，见那篇的折扣 1–2）。MoLA 的"每层直接读更浅层的 KV"和 [MMoE](../../image_generation/mmoe/analysis.md) 里收益最大的 attention-residual 是同一类跨深度连接，在 DiT 上也许值得一试。
 - **训练小模型时**：如果游戏领域的文本 / 多模态数据有限、算力相对充足，"多一个 loop 换 token 效率"是可选项；但要自己做等算力对比，不能直接引用 1.7×。
 - **工程上先别用**：没有许可证、没有权重、MoL-Hybrid 没实现，目前只适合读和做小规模复现。
 
@@ -615,6 +615,7 @@ README 也特别提醒：逐 token 递推的结果**一般不等于**固定 2-lo
 
 | | 关系 |
 |---|---|
+| **[DyLoMo-DiT](../../image_generation/dylomo_dit/analysis.md)** | 同为 looped Transformer，那篇用在 DiT 上：循环中间层 + 多头稀疏 MoE，低噪声步多跑两遍；loop 之间仍只靠残差传信息。本文关心的是 LLM 里 loop 之间传什么、怎么让解码不变慢 |
 | [BDH-CQ](../bdh_cq/analysis.md) | 都在"不输出 token 的前提下多算几遍"：BDH-CQ 在 latent workspace 里迭代推理；本文在网络深度方向循环 |
 | [MMoE](../../image_generation/mmoe/analysis.md) | 把 LLM 的效率机制（MoE、attention-residual）搬进 DiT，收益最大的 attention-residual 和 MoLA 的跨深度读取是同一类连接 |
 | [Sink-Sparse Hybrid](../../inference_acceleration/sink_sparse_hybrid/analysis.md) | 都用 log-sum-exp 合并两路 attention 结果：那篇两路 key 有重叠，合并有偏；本文 MoLA kernel 的两路 key 不相交，合并精确 |

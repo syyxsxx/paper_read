@@ -23,3 +23,4 @@
 | [rwtd](./rwtd/analysis.md) | Aligning One-Step Generative Models with Reward-Weighted Transport Distillation | 一步生成器黑盒 reward 对齐(T2I) | ByteDance Seed+UC Berkeley, 2026-09 | [github](https://github.com/austin-k-wang/Reward-Weighted-Transport-Distillation) | ✅ |
 | [fewsteprl](./fewsteprl/analysis.md) | FewStepRL: Fine-tuning Few-step Diffusion Models with Reinforcement Learning | 论文 | 腾讯混元+西湖大学, 2026-11 | [project](https://edapinenut.github.io/fewsteprl.page/) | ✅ |
 | [jeveration](./jeveration/analysis.md) | Jeveration: System One Models Now Generate | 单步并行图像生成（System One 决策范式） | NUS, 2026-11 | [arXiv](https://arxiv.org/abs/2611.24738) | ✅ |
+| [dylomo_dit](./dylomo_dit/analysis.md) | DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers | 论文 | 作者单位未写, 2026-11 | [github](https://github.com/OneBoxCream/DyLoMo-DiT) | ✅ |

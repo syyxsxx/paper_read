@@ -48,6 +48,8 @@ LLM 侧的 MoE 之所以能落地,靠的是**一整套让"容量涨、单 token 
 
 > 📎 **与本仓库 [DAR](../dar/analysis.md) 强相关**:DAR 也是在做 DiT 的跨层信息路由(把固定权重残差换成 timestep-aware softmax 加权跨层聚合)。MMOE 的 attention-residual aggregation 本质是同一个方向的另一种实现 —— 而且如 §7.1 所示,**它才是 MMOE 涨点的真正来源**。两篇一起读能看清"跨深度信息复用"这条线在 2026 年被独立发现了两次。
 
+> 📎 **与 [DyLoMo-DiT](../dylomo_dit/analysis.md) 对照**:同样在 DiT 里做 MoE、同样拿 DiT-MoE 当基线。DyLoMo 在 batch 256、400k 步下复现的 DiT-MoE 比 dense DiT 还差(XL 预算 7.90 vs 5.57),而本文表里 DiT-MoE-XL/2 用 7M 步 × batch 1024 拿到 1.72 —— DiT-MoE 的好成绩很依赖长训练和大 batch。DyLoMo 的做法是循环中间层、把省下的参数给 expert,并在低噪声步多跑两遍。
+
 ---
 
 ## 4. 核心算法 / 方法
