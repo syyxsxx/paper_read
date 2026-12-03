@@ -99,6 +99,7 @@
 | [pika_enact](./pika_enact/analysis.md) | Pika Enact: Creating Scenes that Respond to You（研究博客） | 实时交互流式视频生成（鼠标拖拽+语音导演+3D 摄像机控制） | Pika Labs, 2026-11 | [blog](https://pika.art/blog/pika-enact) | ✅ |
 | [agentic_longlive](./agentic_longlive/analysis.md) | Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation | 实时 AR 视频异步记忆 Agent（跨镜次身份/状态/位置一致性） | NVIDIA+MIT+CUHK, 2026-11 | [arXiv](https://arxiv.org/abs/2611.34907) | ✅ |
 | [vibe_video_agent](./vibe_video_agent/analysis.md) | VibeVideoAgent: Closing the Perceptual Loop for Code-Driven Video Generation | 代码驱动视频生成感知闭环框架（无需训练；七原语 MCP 感知；多时钟 Media 规约；分阶段协议） | KlingAI Research, 2026-11 | [arXiv](https://arxiv.org/abs/2611.34237) | ✅ |
+| [genrender_survey](./genrender_survey/analysis.md) | Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond | 视频模型作为生成式渲染器综述（规约阶梯 T0-T3b；8 内容因子；340+ 工作；72 代表系统；评测体系与六大开放方向） | CUHK/HKUST 等多机构, 2026-12 | [arXiv](https://arxiv.org/abs/2612.02428) | ✅ |
 | self_forcing | Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion | 长 T2V | NeurIPS 2025 (Adobe) | [github](https://github.com/guandeh17/Self-Forcing) | ⏳ |
 | causvid | From Slow Bidirectional to Fast Autoregressive Video Diffusion Models | 短 T2V | CVPR 2025 (MIT/Adobe) | [github](https://github.com/tianweiy/CausVid) | ⏳ |
 
