@@ -346,8 +346,9 @@ $$
 | **[Recency Forcing](../../video_generation/recency_forcing/analysis.md)** | 那篇给自回归视频长上下文工作的三分类里，第一类是 KV cache 压缩 / 剪枝（Deep Forcing、PackForcing 等）。AnchorKV 是 LLM 侧的对应工作，它的论点是驱逐的主要失败模式是"不可逆"，这一点在视频世界模型的重访场景里同样成立 |
 | **[ReWorld](../../video_generation/reworld/analysis.md)** | 交互世界模型的 KV 预算：那篇记录 720p 下无界 KV cache 先 OOM，滑动窗口和 KV 压缩在"走出去再回来"的轨迹上会漂移，最后用"sink + 最近窗口 + 按位姿检索的 landmark"做有界缓存。AnchorKV 的"有界但不遗忘"是另一条路：不挑哪些留，而是全部留下、按重要性给精度 |
 | [LongLive 2.0](../../video_generation/longlive2/analysis.md) | 视频侧量化 KV 的例子（NVFP4 KV cache）。按 AnchorKV 的论点，纯量化属于压缩比有上限的那一族 |
+| [MiniMax-M4](../../llm/minimax_m4/analysis.md) | 另一条路：不压缩 KV，而是靠块稀疏注意力每步只读 2,048 个 token，把完整 KV 挪到远端 SSD（MFlashKV）；KV 本身是 FP8、K 与 V 共用一个 256 维向量，每 token 每层 256 B |
 
-⚠️ **仓库缺口**：StreamingLLM、H2O、SnapKV、PyramidKV、AdaKV、KIVI、TurboQuant、CommVQ 都还没有笔记；LLM 推理侧的 KV cache 工作目前只有这一篇。
+⚠️ **仓库缺口**：StreamingLLM、H2O、SnapKV、PyramidKV、AdaKV、KIVI、TurboQuant、CommVQ 都还没有笔记；LLM 推理侧的 KV cache 工作目前只有这一篇和 [MiniMax-M4](../../llm/minimax_m4/analysis.md) 的 MFlashKV 部分。
 
 ---
 

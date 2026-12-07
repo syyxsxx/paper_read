@@ -301,6 +301,7 @@ $$
 | [TeaCache](../teacache/analysis.md) | 正交的另一条免训练路线：跨步缓存，省的是"算不算这一步"；本篇省的是"每一步里注意力算多少" |
 | [AnchorKV](../anchorkv/analysis.md) | LLM 侧"不丢、粗略近似其余部分"的另一种粒度：本篇的粗分支用 30 个 token 的均值 key 代表一组 token，AnchorKV 给每个 token 留一个沿最近锚点方向的独立系数，再给对输出误差影响最大的 token 补 2-bit 残差 |
 | [MoLT](../../llm/molt/analysis.md) | 同样用 log-sum-exp 合并两路 attention 结果，但用得对：MoLT 的 MoLA kernel 先用 FlashAttention 算序列部分，再把同一 token 各层的 local KV 合进同一个 softmax，两路 key 不相交，合并是精确的；本篇的粗分支与稀疏分支 key 重叠，合并有偏 |
+| [MiniMax-M4](../../llm/minimax_m4/analysis.md) | LLM decode 侧的块稀疏：MSA2 用训练出来的 indexer 在线选 16-token 块，sink 块和 local 块永远入选；index key 每 4 个用可学习的 softmax pooling 合成 1 个。MFlashKV 论文里不训练时 softmax pooling 比均匀平均池化好很多（RULER-32K MK 53.2 vs 28.2），而本篇粗分支用的正是均值 key |
 
 ⚠️ **仓库缺口**：SVG / SVG2、SpargeAttn、STA、XAttention、DiTFastAttn、Sol-Attn 都还没有笔记。
 

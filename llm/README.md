@@ -15,3 +15,4 @@
 | [opsd](./opsd/analysis.md) | Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models | 论文 | arXiv 2026-01, Siyan Zhao 等 | [arXiv](https://arxiv.org/abs/2601.18734) | ✅ |
 | [bdh_cq](./bdh_cq/analysis.md) | BDH-CQ: In-Context Learning with Recurrent Latent Reasoning | 论文 | Pathway+Bielik AI+NYU, 2026-08 | [arXiv](https://arxiv.org/abs/2608.09888) | ✅ |
 | [molt](./molt/analysis.md) | Mixture-of-Loops Transformer | 论文(含代码解读) | 华科+字节 Seed+多伦多大学, 2026-11 | [github](https://github.com/hustvl/MoLT) | ✅ |
+| [minimax_m4](./minimax_m4/analysis.md) | MiniMax-M4: Scaling Model Intelligence Under Compute Constraints | 技术报告 | MiniMax, 2026-12 | [github](https://github.com/MiniMax-AI/MiniMax-M4) | ✅ |
