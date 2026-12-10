@@ -427,6 +427,7 @@ OmniXRef 在 Add 上全面第一，在 Remove 和 Style 上落后较多（Style 
 | | 关系 |
 |---|---|
 | **[SolarRenderer](../../world_model/solarrenderer/analysis.md)** | 🔴 **同一个 MiniMax-H3 Ref2VA 起点，处理参考的思路相反**。SolarRenderer 冻结 H3，结构视频不标类型、和目标帧共用 RoPE 位置（帧对齐），只训 LoRA；OmniXRef 给每个参考写任务定义句、在 RoPE 第四轴单独占一个槽，H3 版直接在 Ref2VA checkpoint 上微调。前者的参考与输出逐帧对应，后者的参考与输出内容不同、只共享一个属性，两种 RoPE 用法各自对应这两种情况。两篇都用 Gemini 3.8 Flash 当裁判 |
+| **[ProxyEditor](../proxyeditor/analysis.md)** | 同在 MiniMax-H3 上做视频编辑，数据量差三个数量级：本文用约 1000 万条编辑数据直接微调；ProxyEditor 只用 5,352 条时序编辑训 LoRA，把规划外包给 LLM 写的 3D 灰模，声称零样本迁移到推理、参考、空间三类任务。两篇的参考处理都没和对方比过 |
 | [Seedance 2.0](../seedance2/analysis.md) | 主要商业对照。那篇笔记记录 Seedance 2.0 最多支持 3 段视频参考、9 张图片参考，VFX 参考被标为"仅 Seedance 2.0 支持"。在本文 bench 上它的 VFX RA（3.69）高于 OmniXRef（3.56），输在 SP 和泄漏 cap |
 | [WROP](../../world_model/wrop/analysis.md) | 那篇把 Seedance 2.5 和 MiniMax H3 归为"参考生视频"：把输入当视觉参考，重新生成整段事件。本文 bench 上这两个模型的 SP 正好最低（3.71、2.30） |
 | [Bernini](../bernini/analysis.md) | 同为"MLLM + DiT"的统一编辑模型：Bernini 用 Qwen2.5-VL-7B 在 ViT 空间规划、Wan2.2-A14B 渲染，用 SA-3D RoPE 给每段视觉输入加一个段相位来区分身份；本文用 RoPE 第四轴的槽位做同一件事，再把槽位改成"预留池 + 随机分配" |
